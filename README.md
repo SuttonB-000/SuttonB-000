@@ -25,6 +25,8 @@ Ivy Tech Community College
     A React and TypeScript demonstration that encrypts and recovers messages
     and files using the browser's Web Crypto API.
 
+    https://suttonb-000.github.io/Secure-Packager-WebApp/
+
    The repository includes setup instructions, architecture documentation,
     automated tests, and an explanation of security limitations.
 

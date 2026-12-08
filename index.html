@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sutton Bonte | Web &amp; Android Developer</title>
+    <meta name="description" content="Sutton Bonte’s developer portfolio: web and Android projects, an industrial maintenance background, and a practical approach to solving problems.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    
+    <header>
+      <h1>Sutton Bonte</h1>
+      <p>Hi, I’m Sutton. I build web and Android apps. I bring a practical, troubleshooting-first approach to software development and am seeking a junior developer role.</p>
+      <nav class="intro-links" aria-label="Quick links">
+        <!-- <a href="#projects">View projects</a> -->
+        <a href="https://github.com/SuttonB-000">GitHub</a>
+      </nav>
+    </header>
+    
+    <main>
+    
+      <section id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Featured Projects</h2>
+      
+        <article>
+          <h3>Money Bags</h3>
+          <p>Money Bags is an in-progress Android budgeting app that organizes money into named
+             categories - or "bags" - such as groceries or savings. It shows each bag's balance, your
+             overall balance, and how much money remains available to budget.
+          </p>
+          <p><strong>In progress:</strong> Budget balances currently reset when the app is freshly launched.</p>
+
+          <p><strong>My contribution:</strong> I built Money Bags from scratch
+          as a class project, implementing the budgeting logic, Android interface,
+          and customization settings.</p>
+
+          <h4>Features:</h4>
+          <ul>
+            <li>Create, rename, and delete budget bags.</li>
+            <li>Add income and allocate available money between bags.</li>
+            <li>Record spending against a bag, reducing its balance and the overall total.</li>
+            <li>Customize dark mode, text size, and displayed currency.</li>
+
+          </ul>
+          <p><strong>Current Limitations:</strong> budget data isn't saved across fresh app launches, 
+          spending has no transaction history, and currency selection changes formatting, not exchange rates. </p>
+
+          <a href="https://github.com/SuttonB-000/MoneyBagsAndroidApp">View Money Bags source code</a>
+        </article>
+        
+        <article>
+          <h3>Secure Packager</h3>
+          <p><strong>Secure Packager</strong> is a browser-based React and TypeScript demo that encrypts text messages or files into
+            downloadable packages. Users can later reopen a package with its matching key to recover the original content and verify its integrity. 
+          </p>
+          
+          <p><strong>My contribution:</strong> I built Secure Packager from
+          scratch, implementing the React and TypeScript interface, browser-based
+          encryption and decryption, and package import and export workflows.</p>
+          
+          <h4>Features:</h4>
+          <ul>
+            <li>Encrypt text and files in the browser using the <strong>Web Crypto API</strong> and AES-GCM.</li>
+            <li>Download encrypted packages and their matching keys separately.</li>
+            <li>Reopen packages to recover content and check its SHA-256 hash.</li>
+            <li>Reject incorrect keys, damaged ciphertext, and invalid or unsupported packages.</li>
+          </ul>
+
+          <p><strong>Current Limitations:</strong> Source files are limited to <strong>4 MiB</strong>. Keys are downloaded without password protection; anyone with both the package and key can decrypt the content, and lost keys cannot be recovered. It is a learning/demo application, not an independently security-audited product. </p>
+          
+          <a href="https://github.com/SuttonB-000/Secure-Packager-WebApp">View the Secure Packager source code</a>
+        </article>
+      
+      </section>
+      
+      <section>
+        <h2>About</h2>
+        <p>My background is in industrial maintenance, and I’m now working toward a career in software development while studying at Ivy Tech. I bring a practical troubleshooting mindset to my web and Android projects: understanding the problem, working through possible solutions, and checking the result. These projects are where I put what I’m learning into practice and continue developing my approach.</p>
+      </section>
+    
+    </main>
+    
+    <footer>
+      <h2>My Links</h2>
+        <a href="https://github.com/SuttonB-000" aria-label="GitHub profile">
+            <img src="images/github_icon.png" alt="" width="32" height="32">
+        </a>
+    </footer>
+  
+  </body>
+</html>
+

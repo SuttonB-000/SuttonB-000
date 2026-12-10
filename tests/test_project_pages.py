@@ -79,5 +79,11 @@ class ProjectPagesTests(unittest.TestCase):
                 self.assertIn(f'<title>{name} | Sutton Bonte</title>', text)
                 self.assertIn('name="description"', text)
 
+    def test_homepage_links_to_each_detail_page_once(self):
+        doc = Document(ROOT / 'index.html')
+        for relative in DETAILS.values():
+            self.assertEqual(1, sum(t == 'a' and a.get('href') == relative
+                                    for t, a in doc.starts), relative)
+
 if __name__ == '__main__':
     unittest.main()

@@ -62,5 +62,22 @@ class ProjectPagesTests(unittest.TestCase):
         self.assertEqual(baseline, current)
 
 
+    def test_detail_documents_have_required_structure(self):
+        for name, relative in DETAILS.items():
+            with self.subTest(project=name):
+                path = ROOT / relative
+                self.assertTrue(path.is_file(), relative)
+                doc = Document(path)
+                self.assertEqual(1, sum(t == 'h1' for t, _ in doc.starts))
+                self.assertEqual(1, sum(t == 'main' for t, _ in doc.starts))
+                self.assertTrue({'screenshots', 'technical-decisions', 'challenges'} <= doc.ids)
+                self.assertTrue(any(t == 'link' and a.get('href') == '../styles.css'
+                                    for t, a in doc.starts))
+                self.assertTrue(any(t == 'a' and a.get('href') == '../index.html#projects'
+                                    for t, a in doc.starts))
+                text = path.read_text(encoding='utf-8')
+                self.assertIn(f'<title>{name} | Sutton Bonte</title>', text)
+                self.assertIn('name="description"', text)
+
 if __name__ == '__main__':
     unittest.main()

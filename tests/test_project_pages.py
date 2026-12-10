@@ -85,5 +85,39 @@ class ProjectPagesTests(unittest.TestCase):
             self.assertEqual(1, sum(t == 'a' and a.get('href') == relative
                                     for t, a in doc.starts), relative)
 
+    def test_secure_packager_has_captioned_real_screenshots(self):
+        doc = Document(ROOT / 'projects/secure-packager.html')
+        images = [a for t, a in doc.starts if t == 'img']
+        self.assertEqual(
+            {'../assets/SecurePackageOverview.png', '../assets/SecurePackageEncrypt.png'},
+            {a.get('src') for a in images},
+        )
+        self.assertEqual(2, sum(t == 'figure' for t, _ in doc.starts))
+        self.assertEqual(2, sum(t == 'figcaption' for t, _ in doc.starts))
+        for attrs in images:
+            self.assertTrue(attrs.get('alt', '').strip())
+            self.assertTrue(attrs.get('width', '').isdigit())
+            self.assertTrue(attrs.get('height', '').isdigit())
+
+    def test_all_local_targets_and_fragments_exist(self):
+        pages = [ROOT / 'index.html', ROOT / 'projects/_template.html']
+        pages.extend(ROOT / p for p in DETAILS.values())
+        for page in pages:
+            doc = Document(page)
+            for tag, attrs in doc.starts:
+                key = 'src' if tag == 'img' else 'href'
+                value = attrs.get(key)
+                if not value:
+                    continue
+                parsed = urlsplit(value)
+                if parsed.scheme or parsed.netloc or value == 'PROJECT_SOURCE':
+                    continue
+                self.assertFalse(parsed.path.startswith('/'), (page, value))
+                target = (page.parent / unquote(parsed.path)).resolve() if parsed.path else page
+                self.assertTrue(target.is_relative_to(ROOT), (page, value))
+                self.assertTrue(target.is_file(), (page, value))
+                if parsed.fragment:
+                    self.assertIn(unquote(parsed.fragment), Document(target).ids, (page, value))
+
 if __name__ == '__main__':
     unittest.main()

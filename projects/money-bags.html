@@ -14,7 +14,7 @@
       </nav>
       <h1>Money Bags</h1>
       <p>An in-progress Android budgeting app for allocating income to named budget bags and recording spending.</p>
-      <p class="writeup-status">Write-up in progress: technical decisions and challenges have not been documented yet.</p>
+      <p class="writeup-status">Write-up in progress: the challenges section has not been documented yet.</p>
       <nav class="intro-links" aria-label="Project resources">
         <a href="https://github.com/SuttonB-000/MoneyBagsAndroidApp">View Money Bags source code</a>
       </nav>
@@ -23,23 +23,38 @@
       <article class="project-writeup" aria-label="Project write-up">
         <section id="screenshots" aria-labelledby="screenshots-heading">
           <h2 id="screenshots-heading">Screenshots</h2>
-          <p>Project screenshots have not been added yet.</p>
-          <!-- Replace the notice with real figures. Use this structure:
           <figure>
-            <img src="../assets/projects/money-bags/screen.png"
-                 alt="Describe the visible interface and relevant state"
-                 width="1200" height="800" loading="lazy">
-            <figcaption>Explain what this real screenshot demonstrates.</figcaption>
+            <img src="../assets/projects/money-bags/dashboard.png"
+                 alt="Money Bags dashboard showing a $950.00 overall balance, $232.00 left to budget, and four named budget bags."
+                 width="295" height="602" loading="lazy">
+            <figcaption>The dashboard brings together the overall balance, money left to budget, individual bag balances, and controls for adding income and tracking spending.</figcaption>
           </figure>
-          Use the image's actual pixel dimensions. Never publish a broken src.
-          -->
+          <figure>
+            <img src="../assets/projects/money-bags/dashboard-after-spending.png"
+                 alt="Dashboard after spending, showing a $906.73 overall balance and $19.73 remaining in the Pizza Night bag."
+                 width="295" height="501" loading="lazy">
+            <figcaption>After a $43.27 Pizza Night expense, the captured overall balance is $906.73 and the Pizza Night bag has $19.73 remaining.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/projects/money-bags/transaction-history.png"
+                 alt="Transaction history listing $950.00 in income and a $43.27 Pizza Night expense, with timestamps and totals."
+                 width="287" height="294" loading="lazy">
+            <figcaption>The History screen lists income and spending entries alongside their timestamps and summarizes total income and spending.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/projects/money-bags/settings.png"
+                 alt="Settings showing a Dark Mode toggle, text size set to 120%, American Dollar currency, version 0.1.1, and a Help button."
+                 width="295" height="425" loading="lazy">
+            <figcaption>Settings include a Dark Mode toggle and text-size slider, plus the selected currency, app version, and access to Help.</figcaption>
+          </figure>
         </section>
         <section id="technical-decisions" aria-labelledby="decisions-heading">
           <h2 id="decisions-heading">Technical decisions</h2>
-          <p>This section is not written yet.</p>
-          <!-- For each real decision, add an h3 and explain the problem,
-               choice, reason, alternative, and downside. Ask Sutton for
-               rationale; do not infer personal reasoning from source code. -->
+          <h3>Saving the budget as one local snapshot</h3>
+          <p>I wanted a simple app for tracking spending and savings without requiring a sign-in or account creation. I chose to keep the budget on the device, saving bag names, balances, and transaction history together as a JSON snapshot in SharedPreferences. This avoids the need for a backend or account system. The trade-off is that the current app does not sync budgets across devices.</p>
+
+          <h3>Separating budgeting rules from the interface</h3>
+          <p>I kept the logic for income, spending, and budget allocation separate from the Compose components so I could test those operations without interacting with the interface. This adds some structure to the code, and the UI still needs to explain rejected operations, such as an attempt to spend more than a bag's balance.</p>
         </section>
         <section id="challenges" aria-labelledby="challenges-heading">
           <h2 id="challenges-heading">Challenges encountered</h2>

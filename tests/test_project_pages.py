@@ -99,6 +99,28 @@ class ProjectPagesTests(unittest.TestCase):
             self.assertTrue(attrs.get('width', '').isdigit())
             self.assertTrue(attrs.get('height', '').isdigit())
 
+    def test_money_bags_has_captioned_real_screenshots(self):
+        doc = Document(ROOT / 'projects/money-bags.html')
+        images = [a for t, a in doc.starts if t == 'img']
+        expected = {
+            '../assets/projects/money-bags/dashboard.png': (295, 602),
+            '../assets/projects/money-bags/dashboard-after-spending.png': (295, 501),
+            '../assets/projects/money-bags/transaction-history.png': (287, 294),
+            '../assets/projects/money-bags/settings.png': (295, 425),
+        }
+        self.assertEqual(list(expected), [a.get('src') for a in images])
+        self.assertEqual(4, sum(t == 'figure' for t, _ in doc.starts))
+        self.assertEqual(4, sum(t == 'figcaption' for t, _ in doc.starts))
+        for attrs in images:
+            self.assertTrue(attrs.get('alt', '').strip())
+            self.assertEqual('lazy', attrs.get('loading'))
+            self.assertEqual(
+                tuple(str(value) for value in expected[attrs['src']]),
+                (attrs.get('width'), attrs.get('height')),
+            )
+        self.assertNotIn('Project screenshots have not been added yet.',
+                         doc.path.read_text(encoding='utf-8'))
+
     def test_all_local_targets_and_fragments_exist(self):
         pages = [ROOT / 'index.html', ROOT / 'projects/_template.html']
         pages.extend(ROOT / p for p in DETAILS.values())

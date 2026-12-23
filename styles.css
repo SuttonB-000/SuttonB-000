@@ -200,18 +200,34 @@ img {
   margin-top: 1.5rem;
 }
 
+.project-page > header .project-title {
+  margin-block: 2rem 1.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+
 .project-page > header .writeup-status {
   margin-top: 1rem;
   font-size: 1rem;
 }
 
 .project-page main {
-  padding-block: 3rem;
+  padding-block: clamp(2rem, 5vw, 3rem);
+}
+
+.project-page .project-writeup {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.project-page > header > p {
+  max-width: 68ch;
 }
 
 .project-writeup > section + section {
-  margin-top: 2.5rem;
-  padding-top: 2.5rem;
+  margin-top: clamp(2rem, 5vw, 2.5rem);
+  padding-top: clamp(2rem, 5vw, 2.5rem);
   border-top: 1px solid var(--border);
 }
 
@@ -241,6 +257,33 @@ img {
   margin-top: 0.75rem;
   color: var(--muted);
   font-size: 0.9375rem;
+}
+
+.secret-scanner-page .project-writeup section {
+  scroll-margin-top: 1.5rem;
+}
+
+.secret-scanner-page .project-writeup h2 {
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--border);
+}
+
+.secret-scanner-page .project-writeup h3 {
+  color: var(--accent-hover);
+}
+
+.secret-scanner-page .content-notice,
+.secret-scanner-page .result-note {
+  max-width: 70ch;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.25rem;
+  background: var(--background);
+}
+
+.secret-scanner-page .result-note {
+  margin-top: 1rem;
 }
 
 .project-page footer .project-return a {

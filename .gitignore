@@ -4,3 +4,6 @@
 # Local planning notes
 /roadmap.md
 /AGENTS.md
+# React/Vite rebuild artifacts
+node_modules/
+dist/

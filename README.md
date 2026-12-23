@@ -60,7 +60,7 @@ around Bloomington and Terre Haute.
 
 
 <!--
-**SuttonB-000/SuttonB-000** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+This is the profile README for the SuttonB-000 repository.
 
 Here are some ideas to get you started:
 

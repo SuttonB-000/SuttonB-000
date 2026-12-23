@@ -1,5 +1,7 @@
 # React Rebuild Implementation Plan
 
+Repository paths in this plan refer to the project root unless a path is explicitly linked relative to this document.
+
 ## Goal
 
 Rewrite this portfolio as a maintainable React and TypeScript site while preserving its current content, visual style, accessibility behavior, project links, and GitHub Pages compatibility. Keep the current URL paths working so existing links remain valid.

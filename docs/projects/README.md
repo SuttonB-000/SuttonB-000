@@ -1,8 +1,10 @@
-# Adding a project write-up
+# Legacy HTML write-up instructions
+
+The published portfolio now uses React and Vite. Update active project content in `../../react-app/src/data/projects.tsx` and the relevant page component. This guide describes how the retained, legacy HTML pages were authored; editing them does not update the deployed React site.
 
 These are hand-authored HTML pages. There is no build step or backend.
 
-1. Copy `projects/_template.html` to `projects/<project-slug>.html`.
+1. Copy `../../projects/_template.html` to `../../projects/<project-slug>.html`.
 2. Replace PROJECT_NAME, PROJECT_DESCRIPTION, PROJECT_SUMMARY, PROJECT_SOURCE,
    and the commented PROJECT_SLUG example. Use a unique title and description.
    Escape HTML text correctly, including `&` as `&amp;`.
@@ -22,7 +24,7 @@ These are hand-authored HTML pages. There is no build step or backend.
 6. Use `../styles.css`, `../assets/...`, and `../index.html#projects` from detail
    pages. Do not use root-relative `/...` links: GitHub Pages may serve this
    repository below a URL prefix. Do not publish links to `_template.html`.
-7. Add the project's name/path to DETAILS in `tests/test_project_pages.py`.
+7. Add the project's name/path to DETAILS in `../../tests/test_project_pages.py`.
    For a new featured article, deliberately update the homepage baseline to
    include that article only after reviewing that existing entries are unchanged.
 8. Run `python3 -m unittest discover -s tests -v` from the repository root.

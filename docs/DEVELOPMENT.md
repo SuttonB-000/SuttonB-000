@@ -22,6 +22,6 @@ The Vite production base is `/SuttonB-000/`, matching this GitHub Pages project 
 
 ## GitHub Pages publishing
 
-The workflow at `.github/workflows/pages.yml` builds and checks the site on pushes to `main`, uploads `dist/` as a Pages artifact, then deploys it. In repository Settings → Pages, select **GitHub Actions** as the publishing source before using the workflow for a live deployment. The workflow does not commit `dist/`; it publishes the build artifact directly.
+The workflow at `../.github/workflows/pages.yml` builds and checks the site on pushes to `main`, uploads `dist/` as a Pages artifact, then deploys it. The repository is configured to use **GitHub Actions** as the publishing source. The workflow does not commit `dist/`; it publishes the build artifact directly.
 
 After a workflow run, check the build and deploy jobs in the Actions tab. The deployed page routes are the homepage, `projects/money-bags.html`, `projects/secure-packager.html`, `projects/SecretScannerPy/SecretScanner.html`, and `404.html`.

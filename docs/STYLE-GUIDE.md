@@ -1,6 +1,6 @@
 # Website style guide
 
-This guide documents the visual and editorial style used by the Sutton Bonte portfolio. The shared implementation is in the site's single stylesheet, `styles.css`; `_template.html` at the site root is the canonical page scaffold, `index.html` is the homepage, and individual project write-ups live under `projects/`.
+This guide documents the visual and editorial style used by the Sutton Bonte portfolio. It lives under `docs/`; source paths below are relative to the repository root. The active React styles are in `react-app/src/styles.css`. The legacy static stylesheet is `../styles.css`, `../_template.html` is the old page scaffold, and old write-ups live under `../projects/`.
 
 ## Design direction
 
@@ -18,7 +18,7 @@ The site should feel clear, calm, and practical. Use a warm off-white page, whit
 | Link hover | `--accent-hover` | `#044d47` |
 | Rules and borders | `--border` | `#d9dfdc` |
 
-Keep these values centralized in `:root` in `styles.css`. Use the accent for links, list markers, and focus outlines; use borders to separate regions and define cards. Do not use color alone to communicate a link or state.
+Keep these values centralized in `:root` in `../react-app/src/styles.css`. Use the accent for links, list markers, and focus outlines; use borders to separate regions and define cards. Do not use color alone to communicate a link or state.
 
 ## Typography
 
@@ -47,11 +47,11 @@ The homepage header presents the portfolio owner's name, a short first-person in
 
 Each homepage project card follows a consistent order: project name, plain-language purpose, current status or limitation when useful, personal contribution, key features, important caveats, then action links. Use headings and lists to make scanning easy. Keep current functionality distinct from planned work.
 
-Follow the markup pattern in `index.html`: put each featured project in its own `<article>` inside the projects section. Use an `<h3>` for the project name, paragraphs for purpose, status, contribution, and limitations, an `<h4>` followed by a list for features, and descriptive links for source code, a live app when available, and the project write-up. Omit details that do not apply; do not invent status, features, or limitations.
+Follow the markup pattern in `../react-app/src/pages/HomePage.tsx` and `../react-app/src/components/ProjectCard.tsx`: put each featured project in its own `<article>` inside the projects section. Use an `<h3>` for the project name, paragraphs for purpose, status, contribution, and limitations, an `<h4>` followed by a list for features, and descriptive links for source code, a live app when available, and the project write-up. Omit details that do not apply; do not invent status, features, or limitations.
 
 ### Project write-ups
 
-Use the root `_template.html` as the starting scaffold for new pages, keeping its shared site heading, introduction, quick links, and footer consistent with `index.html`. Project write-ups can use the `.project-page` styles and the project content pattern in `projects/_template.html`. A write-up can include screenshots, technical decisions, and challenges. Use real evidence and explain what a screenshot demonstrates. Do not state that a behavior was tested unless it was actually verified. Keep unfinished sections clearly marked until they are complete.
+Use the shared React components in `../react-app/src/components/` and page components in `../react-app/src/pages/` when updating the active site. Historical HTML scaffolds remain at `../_template.html` and `../projects/_template.html`. Project write-ups can include screenshots, technical decisions, and challenges. Use real evidence and explain what a screenshot demonstrates. Do not state that a behavior was tested unless it was actually verified. Keep unfinished sections clearly marked until they are complete.
 
 ### Links and controls
 
@@ -80,4 +80,4 @@ Write in a direct, first-person, practical voice. Explain what a project does in
 
 ## Change workflow
 
-Update the shared tokens and rules in `styles.css` instead of adding one-off colors or competing component styles. It is the only CSS file; keep shared presentation there rather than creating page-specific stylesheets. Keep the shared header and footer in the root `_template.html` consistent with `index.html`. When changing project-page structure or shared presentation, update `projects/_template.html` and existing project pages together. Keep links relative to each HTML file: the homepage uses `styles.css`, `assets/...`, and `projects/...`; a write-up directly inside `projects/` uses `../styles.css`, `../index.html#projects`, and `../assets/...`. For write-ups in a deeper folder, add one `../` for each directory level between the HTML file and the site root. This lets the site work when hosted below a path prefix.
+Update shared React tokens and rules in `../react-app/src/styles.css` instead of adding one-off colors or competing component styles. Keep common presentation in the shared components. The legacy HTML files are reference-only while the deployed site uses the Vite build. Keep asset URLs and internal links compatible with the GitHub Pages `/SuttonB-000/` path prefix.

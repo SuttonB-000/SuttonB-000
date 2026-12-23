@@ -90,7 +90,7 @@ Phase 2 establishes the shared components and visual system. Project-specific ca
 5. Copy existing image assets into `public/assets` without renaming them. Retain intrinsic width and height, descriptive alt text, captions, and lazy loading where already used.
 6. Keep relative links and resource destinations correct, including return links to the homepage projects section.
 
-Phase 3 content is implemented in `react-app/src/data/projects.tsx` and the homepage/project page components. The React build now uses the migrated content; the original HTML files remain the current live source until deployment is switched.
+Phase 3 content is implemented in `react-app/src/data/projects.tsx` and the homepage/project page components. The original HTML files remain in the repository as reference and for legacy-source checks; GitHub Pages now publishes the React build.
 
 ### Phase 4: Page metadata and routes — complete
 
@@ -101,7 +101,7 @@ Phase 3 content is implemented in `react-app/src/data/projects.tsx` and the home
 
 Phase 4 adds a generated `404.html`, routes unknown paths to a not-found view, and keeps all original section IDs. The four content routes have dedicated HTML entries with page-specific titles and descriptions.
 
-### Phase 5: Checks and deployment — implementation complete; live switch pending
+### Phase 5: Checks and deployment — complete
 
 1. Update the project documentation with install, development, build, preview, and deployment commands.
 2. Replace or adapt `tests/test_project_pages.py`, because it currently parses hand-authored HTML source. Check the built output instead, or add suitable React/build-level checks.
@@ -111,13 +111,13 @@ Phase 4 adds a generated `404.html`, routes unknown paths to a not-found view, a
 6. Add a GitHub Actions Pages workflow that installs dependencies, runs the production build and checks, and deploys the generated `dist` artifact. Configure GitHub Pages to use **GitHub Actions** as its deployment source. Preserve the repository subpath configuration.
 7. Verify the deployed site after publishing, especially direct links to the nested Secret Scanner route and the two project pages.
 
-The local code and workflow are ready. The Pages source switch and first live deploy still need to happen together after the changes are pushed; a local change cannot update the repository setting or run the hosted workflow.
+The GitHub Pages source has been switched to GitHub Actions. Sutton reports the workflow completed successfully and the React site is live.
 
 ### Recommended publishing model
 
 Before the rewrite, GitHub Pages serves the committed static files from the repository. After the rewrite, keep the React source, public assets, and workflow in the repository; have GitHub Actions build the site and publish the generated `dist` directory as a Pages artifact. Do not commit generated build output as a second maintained copy of the site. A normal push to the publishing branch should trigger build, then deploy; review the Actions run if the live site does not update.
 
-The switch is part of the implementation rollout: first confirm the Vite build contains every existing route and asset, then add and validate the workflow, then change the Pages deployment source to GitHub Actions. This avoids switching Pages before the replacement build is ready.
+The rollout was completed after confirming the Vite build contains the existing routes and assets, adding the workflow, and changing the Pages source to GitHub Actions.
 
 ## Acceptance criteria
 
@@ -147,8 +147,8 @@ The switch is part of the implementation rollout: first confirm the Vite build c
 - Phase 3 implemented: migrated homepage cards and About copy, all three project write-ups, screenshots and figure metadata, resource links, and unfinished-section notices into typed React data and page components. Existing image files are copied under `public/assets/` with their original paths.
 - Verified with `npm run build`; TypeScript checking and Vite production build succeeded after content migration.
 - Phase 4 implemented: distinct metadata remains in each page entry, all existing route and fragment paths are retained, and a custom `404.html` plus not-found view is included.
-- Verified with `npm run build` and Vite preview requests to the homepage, all three project HTML paths, and `404.html`; the generated entries returned their expected page titles. GitHub Pages deployment has not yet been switched, so its production behavior remains to be checked during Phase 5.
-- Existing HTML pages and the current GitHub Pages deployment remain unchanged. The React build now contains migrated content and is ready for the deployment-source transition.
+- Verified with `npm run build` and Vite preview requests to the homepage, all three project HTML paths, and `404.html`; the generated entries returned their expected page titles.
+- GitHub Pages is now configured to publish through GitHub Actions; Sutton reports the workflow succeeded and the React site is live.
 - Phase 5 implementation completed: added developer commands, generated-output checks, and the Pages workflow. `npm ci`, `npm test`, and `git diff --check` pass; all nine Python checks pass.
 - Reviewed the built homepage and Money Bags detail page in Safari using a local server mapped to the GitHub Pages repository prefix. Confirmed the content and screenshots render, the project link stays in the same tab, and the skip link is visible on keyboard focus.
-- Remaining release action: push the reviewed files, select **GitHub Actions** in repository Settings → Pages, and confirm the hosted workflow deploys successfully. Do not mark the live switch complete until its result is verified.
+- No known deployment blocker remains. Continue to check the Actions workflow after future pushes to `main`.

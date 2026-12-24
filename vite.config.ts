@@ -4,9 +4,9 @@ import react from '@vitejs/plugin-react';
 const projectRoot = new URL('.', import.meta.url).pathname;
 
 export default defineConfig(({ command }) => ({
-  // GitHub Pages hosts this repository at /SuttonB-000/.
+  // Custom domain serves the site from the root URL in production.
   // Keep local development at the root URL for convenience.
-  base: command === 'build' ? '/SuttonB-000/' : '/',
+  base: '/',
   root: new URL('./react-app', import.meta.url).pathname,
   publicDir: new URL('./public', import.meta.url).pathname,
   plugins: [react()],

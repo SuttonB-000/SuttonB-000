@@ -55,6 +55,20 @@ export const featuredProjects: FeaturedProject[] = [
       { label: 'Read the Secure Packager project write-up', href: 'projects/secure-packager.html' },
     ],
   },
+  {
+    title: 'Secret Scanner',
+    description: 'Secret Scanner is a Python command-line tool I built as a course project. It scans files and directories for patterns that may indicate exposed secrets, and I also use it to check other projects.',
+    contribution: 'I built the scanner and improved how it reports findings and checks patterns, including adding a literal-prefix filter to skip unnecessary regular-expression checks.',
+    features: [
+      'Scan files and directories for patterns that may indicate exposed secrets.',
+      'Print each finding with a concise label, filename, and line number as it is discovered.',
+      'Skip regular-expression checks when a line lacks a pattern’s reliable literal prefix.',
+    ],
+    limitations: 'Findings include the full matched text, so output can expose the very values being scanned for. A match indicates a possible secret and needs review.',
+    links: [
+      { label: 'Read the Secret Scanner project write-up', href: 'projects/SecretScannerPy/SecretScanner.html' },
+    ],
+  },
 ];
 
 function Screenshot({ src, alt, width, height, caption }: { src: string; alt: string; width: number; height: number; caption: string }): ReactNode {
@@ -142,7 +156,7 @@ export const secretScannerPage: ProjectPageData = {
     {
       id: 'screenshots',
       title: 'Screenshots',
-      content: <p className="content-notice">Screenshots have not been added to this write-up yet.</p>,
+      content: <Screenshot src="assets/projects/secret-scanner-terminal.png" alt="Secret Scanner terminal output showing two labeled potential findings with filenames and line numbers, followed by a summary of two scanned files and six lines." width={896} height={150} caption="A sample scan showing how findings are labeled and located. The scan uses a test file with invalid keys created for this demonstration; the values shown are not working credentials." />,
     },
     {
       id: 'technical-decisions',

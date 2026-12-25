@@ -58,6 +58,6 @@ npm test
 - Keep `ReactRebuild.md` and this handoff aligned if deployment or architecture changes.
 - For site changes, consult `../AGENTS.md` and `STYLE-GUIDE.md` first.
 - Preserve the current URLs, asset base path, per-page metadata, and section fragment IDs.
-- Do not add Secret Scanner to featured projects unless asked; it is currently a standalone write-up.
+- Secret Scanner now has a homepage featured-project card linking to its existing write-up.
 - Keep unfinished write-up notices intact unless Sutton supplies verified content.
 - Check the GitHub Actions deployment after future pushes to `main`.

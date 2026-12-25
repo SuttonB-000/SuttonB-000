@@ -1,5 +1,7 @@
 # Developer Portfolio Roadmap
 
+> **Status note (2026-12-24):** This roadmap is an older planning record and its GitHub Pages hosting references are historical. The current intended production host is Cloudflare Worker `suttonb-000.sttnbonte0.workers.dev` with `suttoncodes.com` as custom domain; see `DEVELOPMENT.md` for the current deployment status.
+
 ## Goal
 Build a small, professional developer portfolio for job applications, hosted on GitHub Pages. Help a hiring manager quickly understand the developer's focus, review evidence of their skills, and find their GitHub profile and résumé.
 

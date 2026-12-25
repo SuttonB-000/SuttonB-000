@@ -80,4 +80,4 @@ Write in a direct, first-person, practical voice. Explain what a project does in
 
 ## Change workflow
 
-Update shared React tokens and rules in `../react-app/src/styles.css` instead of adding one-off colors or competing component styles. Keep common presentation in the shared components. The legacy HTML files are reference-only while the deployed site uses the Vite build. Keep asset URLs and internal links compatible with the GitHub Pages `/SuttonB-000/` path prefix.
+Update shared React tokens and rules in `../react-app/src/styles.css` instead of adding one-off colors or competing component styles. Keep common presentation in the shared components. The legacy HTML files are reference-only while the deployed site uses the Vite build. The intended production host is Cloudflare Worker `suttonb-000.sttnbonte0.workers.dev` with custom domain `suttoncodes.com`; Vite currently uses the root base path `/` for that custom domain.

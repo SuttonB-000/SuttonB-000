@@ -18,10 +18,12 @@ npm test
 
 `npm run dev` starts Vite for the React source in `react-app/`. `npm run build` type-checks and writes the static site to `dist/`. `npm run preview` serves that production build. `npm test` rebuilds the site, then checks both the preserved static source pages and the generated React output.
 
-The Vite production base is `/SuttonB-000/`, matching this GitHub Pages project site. Local development serves at `/`.
+The Vite production base is `/`, matching the Cloudflare custom domain root. Local development also serves at `/`.
 
-## GitHub Pages publishing
+## Cloudflare hosting
 
-The workflow at `../.github/workflows/pages.yml` builds and checks the site on pushes to `main`, uploads `dist/` as a Pages artifact, then deploys it. The repository is configured to use **GitHub Actions** as the publishing source. The workflow does not commit `dist/`; it publishes the build artifact directly.
+The Cloudflare dashboard screenshot supplied on 2026-12-24 shows a production Worker at `suttonb-000.sttnbonte0.workers.dev`, preview URLs under `*-suttonb-000.sttnbonte0.workers.dev`, and the custom domain `suttoncodes.com` attached to the production Worker. The screenshot confirms the dashboard configuration; it does not by itself verify which commit is deployed or how this repository is connected to that Worker.
 
-After a workflow run, check the build and deploy jobs in the Actions tab. The deployed page routes are the homepage, `projects/money-bags.html`, `projects/secure-packager.html`, `projects/SecretScannerPy/SecretScanner.html`, and `404.html`.
+The repository still contains `.github/workflows/pages.yml`, which builds and deploys to GitHub Pages. That workflow is not a Cloudflare deployment. Before treating Cloudflare as the source of the live site, document the Worker build/deploy method and confirm the deployed routes. The Vite build output is `dist/`; the app's current routes are `/`, `/contact.html`, `/projects/money-bags.html`, `/projects/secure-packager.html`, `/projects/SecretScannerPy/SecretScanner.html`, and `/404.html`.
+
+Cloudflare Workers can serve the static build and provide server-side endpoints. Keep any contact-form recipient address and email-provider credentials in Worker secrets or bindings, not in the React bundle. See the [Cloudflare Workers Static Assets documentation](https://developers.cloudflare.com/workers/static-assets/) and [Workers secrets documentation](https://developers.cloudflare.com/workers/configuration/secrets/).

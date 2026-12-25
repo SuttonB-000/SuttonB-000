@@ -24,6 +24,7 @@ export function SiteHeader({ page }: { page?: PageInfo }) {
       <p>Hi, I’m Sutton. I build web and Android apps. I bring a practical, troubleshooting-first approach to software development and am seeking a junior developer role.</p>
       <nav className="intro-links" aria-label="Quick links">
         <a href="https://github.com/SuttonB-000">GitHub</a>
+        <a href={`${import.meta.env.BASE_URL}contact.html`}>Contact</a>
       </nav>
     </header>
   );

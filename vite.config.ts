@@ -16,6 +16,7 @@ export default defineConfig(({ command }) => ({
     rollupOptions: {
       input: {
         home: new URL('./react-app/index.html', import.meta.url).pathname,
+        contact: new URL('./react-app/contact.html', import.meta.url).pathname,
         notFound: new URL('./react-app/404.html', import.meta.url).pathname,
         moneyBags: new URL('./react-app/projects/money-bags.html', import.meta.url).pathname,
         securePackager: new URL('./react-app/projects/secure-packager.html', import.meta.url).pathname,

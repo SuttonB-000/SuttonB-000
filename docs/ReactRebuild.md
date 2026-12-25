@@ -2,6 +2,8 @@
 
 Repository paths in this plan refer to the project root unless a path is explicitly linked relative to this document.
 
+> **Hosting update (2026-12-24):** This document records the completed GitHub Pages migration as historical project context. The intended current host is the Cloudflare Worker `suttonb-000.sttnbonte0.workers.dev`, with `suttoncodes.com` attached as a production custom domain according to the Cloudflare dashboard screenshot supplied by Sutton. The repository still contains a GitHub Pages workflow; the Worker deployment configuration and production build connection have not yet been verified. See `DEVELOPMENT.md` and `ReactRebuild-Handoff.md` for current status.
+
 ## Goal
 
 Rewrite this portfolio as a maintainable React and TypeScript site while preserving its current content, visual style, accessibility behavior, project links, and GitHub Pages compatibility. Keep the current URL paths working so existing links remain valid.

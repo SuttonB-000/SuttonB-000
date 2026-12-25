@@ -4,7 +4,7 @@ Unless shown as a clickable relative link, paths below are relative to the repos
 
 ## Status
 
-The React rewrite is implemented and live on GitHub Pages. Sutton reports that the GitHub Actions build and deployment completed successfully. The Pages publishing source is GitHub Actions.
+The React rewrite is implemented. The Cloudflare dashboard screenshot supplied on 2026-12-24 shows a production Worker at `suttonb-000.sttnbonte0.workers.dev` with `suttoncodes.com` attached as a custom domain. This is the intended hosting target. The repository still has a GitHub Pages workflow, so the Cloudflare build/deploy connection and currently served commit have not been verified from repository configuration.
 
 The last local verification recorded for this work was:
 
@@ -22,7 +22,7 @@ git diff --check
 - Vite source root: `../react-app/`.
 - Vite output: `../dist/` (ignored by Git; never commit the generated output).
 - The Vite build emits dedicated HTML files for the existing routes, so direct navigation does not depend on an SPA fallback.
-- Production base path is `/SuttonB-000/`; local development uses `/`.
+- Vite builds with base path `/`, matching the Cloudflare custom domain root; local development also uses `/`.
 - Project content and typed page data are in `../react-app/src/data/projects.tsx`.
 - Shared components are in `../react-app/src/components/`; page components are in `../react-app/src/pages/`.
 - React stylesheet is `../react-app/src/styles.css`, migrated from the root `../styles.css` and aligned with `STYLE-GUIDE.md`.
@@ -32,16 +32,17 @@ git diff --check
 ## Routes
 
 - `/` — portfolio homepage
+- `/contact.html` — contact form page (submission endpoint still needs Cloudflare Worker integration)
 - `/projects/money-bags.html` — Money Bags write-up
 - `/projects/secure-packager.html` — Secure Packager write-up
 - `/projects/SecretScannerPy/SecretScanner.html` — Secret Scanner write-up
 - `/404.html` — custom not-found page
 
-## Deployment
+## Deployment status
 
-Workflow: `../.github/workflows/pages.yml`.
+Cloudflare dashboard evidence: production Worker URL `suttonb-000.sttnbonte0.workers.dev`, preview Worker URL pattern `*-suttonb-000.sttnbonte0.workers.dev`, and custom domain `suttoncodes.com` attached to production.
 
-It runs on pushes to `main` and manual dispatch. The build job runs `npm ci` and `npm test`, uploads `dist/` as the Pages artifact, and the deploy job publishes it. GitHub repository Settings → Pages should remain set to **GitHub Actions**.
+The repository workflow at `../.github/workflows/pages.yml` still deploys to GitHub Pages. It runs on pushes to `main` and manual dispatch, runs `npm ci` and `npm test`, then publishes `dist/` as a Pages artifact. Do not treat this workflow as deploying to Cloudflare. Record the Worker deployment method once confirmed.
 
 ## Useful commands
 
@@ -60,4 +61,5 @@ npm test
 - Preserve the current URLs, asset base path, per-page metadata, and section fragment IDs.
 - Secret Scanner now has a homepage featured-project card linking to its existing write-up.
 - Keep unfinished write-up notices intact unless Sutton supplies verified content.
-- Check the GitHub Actions deployment after future pushes to `main`.
+- Confirm which service is authoritative for production and document the Cloudflare Worker deployment path.
+- Align Vite's base path with the custom domain root before the next production build.
